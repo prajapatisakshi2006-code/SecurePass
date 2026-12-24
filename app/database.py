@@ -92,4 +92,4 @@ def create_tables() -> None:
 
     except Exception as exc:
         print(f"Database initialization error: {exc!r}")
-        g
+        raise
