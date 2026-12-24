@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# TestClient support for the installed Starlette release.
+httpx2>=2,<3
+pytest>=8,<9
+pytest-cov>=6,<7

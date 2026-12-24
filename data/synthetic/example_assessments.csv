@@ -1,0 +1,6 @@
+strength_score,length,entropy_category,vulnerabilities,breach_exposed
+0,6,low,dictionary;short,true
+1,9,low,sequence,false
+2,12,moderate,date;predictable_suffix,true
+3,18,high,,false
+4,24,very_high,,false

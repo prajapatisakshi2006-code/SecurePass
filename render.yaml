@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: securepass-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: securepass-postgres
+          property: connectionString
+      - key: SECUREPASS_AUTH_SECRET
+        generateValue: true
+      - key: SECUREPASS_PASSWORD_HISTORY_LIMIT
+        value: 5
+      - key: SECUREPASS_CORS_ORIGINS
+        sync: false
+
+databases:
+  - name: securepass-postgres
+    databaseName: securepass
+    user: securepass
+    plan: basic-256mb
