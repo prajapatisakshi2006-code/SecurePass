@@ -1,8 +1,14 @@
+
+
 """FastAPI application entry point for SecurePass Intelligence."""
 
 import os
 from contextlib import asynccontextmanager
 from typing import Annotated
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env.local")
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -13,7 +19,6 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-
 from app import auth
 from app.ai.advisor import explain_sanitized
 from app.core.password_generator import generate_password
@@ -22,7 +27,6 @@ from app.models import PasswordHistory, User
 from app.services.analysis_service import assess_password
 from app.simulation.brute_force_demo import search_space
 from app.standards.recommendations import standards_dashboard
-
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):

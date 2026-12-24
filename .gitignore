@@ -31,4 +31,6 @@ reports/*
 *.sqlite3
 *.db
 *.log
-*.sqlitegit add .
+*.sqlite
+.neon
+node_modules/
