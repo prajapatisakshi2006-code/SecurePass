@@ -90,7 +90,6 @@ def create_tables() -> None:
     try:
         Base.metadata.create_all(bind=engine)
 
-    except Exception:
-        raise RuntimeError(
-            "Database schema initialization failed."
-        ) from None
+    except Exception as exc:
+        print(f"Database initialization error: {exc!r}")
+        g
