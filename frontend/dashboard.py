@@ -2,12 +2,21 @@
 
 import json
 import os
+import sys
+from pathlib import Path
 from urllib.parse import urlparse
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import pandas as pd
 import streamlit as st
+
+# Streamlit Cloud may execute this file with ``frontend`` as the script path.
+# Add the repository root explicitly so the sibling ``app`` package resolves
+# the same way in local runs and hosted deployments.
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from app.ai.advisor import sanitize_metadata
 from app.ai.education import answer_question

@@ -20,7 +20,7 @@ services:
       - key: SECUREPASS_PASSWORD_HISTORY_LIMIT
         value: 5
       - key: SECUREPASS_CORS_ORIGINS
-        sync: false
+        value: https://securepass-lvzctrt8sn6c39nsrsxjcm.streamlit.app
 
 databases:
   - name: securepass-postgres
