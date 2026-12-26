@@ -2,6 +2,7 @@ services:
   - type: web
     name: securepass-api
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -25,4 +26,4 @@ databases:
   - name: securepass-postgres
     databaseName: securepass
     user: securepass
-    plan: basic-256mb
+    plan: free

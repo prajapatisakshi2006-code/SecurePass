@@ -121,10 +121,10 @@ GitHub Actions runs the test suite on pushes and pull requests.
 
 ## Deploy the API to Render
 
-The repository includes `render.yaml` for a Render Blueprint web service and PostgreSQL database. The database plan is persistent and may incur charges when the Blueprint is applied. Render's free Postgres is temporary and is not suitable for durable account/password-history data.
+The repository includes `render.yaml` for a Render Blueprint web service and PostgreSQL database. The Blueprint uses Render's free web and PostgreSQL plans to avoid starting a paid service. Free Render PostgreSQL expires 30 days after creation; after a further 14-day grace period, Render deletes the database and its data. This is a temporary demo configuration, not durable password-history storage. Export anything you need before expiry. See [Render's free plan limits](https://render.com/docs/free).
 
 1. Push the project to GitHub.
-2. In Render, create a new Blueprint and select the repository. Render provisions PostgreSQL, sets `DATABASE_URL`, generates `SECUREPASS_AUTH_SECRET`, installs `requirements.txt`, starts Uvicorn on `0.0.0.0:$PORT`, and checks `/health`.
+2. In Render, create a new Blueprint and select the repository. Keep the free plans selected. Render provisions PostgreSQL, sets `DATABASE_URL`, generates `SECUREPASS_AUTH_SECRET`, installs `requirements.txt`, starts Uvicorn on `0.0.0.0:$PORT`, and checks `/health`.
 3. When prompted, set `SECUREPASS_CORS_ORIGINS` to the exact Streamlit Community Cloud origin, for example `https://your-app-name.streamlit.app` (no trailing slash). Redeploy after changing it.
 4. Copy the Render service's HTTPS URL into the Streamlit secret `SECUREPASS_API_URL` above.
 5. Confirm `SECUREPASS_PASSWORD_HISTORY_LIMIT` is set to the desired value (default `5`). Optionally set `OPENAI_API_KEY` on the Render service only to enable external AI explanations. Leave it unset to use deterministic local explanations.
