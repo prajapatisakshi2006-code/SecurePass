@@ -79,34 +79,39 @@ st.set_page_config(page_title="Password Analyzer | SecurePass", page_icon="\U000
 st.markdown(
     """
     <style>
-    :root { color-scheme: light; --ink:#14283d; --muted:#607286; --line:#dce5ee; --accent:#087f8c; }
-    [data-testid="stAppViewContainer"] { background: #f5f8fb; }
-    [data-testid="stHeader"] { background: rgba(245,248,251,.94); }
-    [data-testid="stSidebar"] { background: #112438; border-right: 1px solid #233a50; }
+    :root { color-scheme: light; --ink:#152a35; --muted:#64777a; --line:#dce7e1; --accent:#087f67; }
+    [data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 84% 2%, rgba(168,224,202,.22), transparent 31%), #f5f8f4; }
+    [data-testid="stHeader"] { background: rgba(245,248,244,.9); }
+    [data-testid="stSidebar"] { background: #142b2b; border-right: 1px solid #294442; }
     [data-testid="stSidebar"] * { color: #e9f0f6; }
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #a9bacb; }
     [data-testid="stSidebar"] [role="radiogroup"] label { padding: .48rem .65rem; border-radius: .55rem; margin: .08rem 0; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #1d354b; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background: #21465a; }
-    .block-container { max-width: 1220px; padding-top: 2.4rem; padding-bottom: 4rem; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #203b37; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background: #245044; }
+    .block-container { max-width: 1220px; padding-top: 2rem; padding-bottom: 4rem; }
     h1, h2, h3 { color: var(--ink); letter-spacing: -.028em; }
     h1 { font-weight: 720; }
-    [data-testid="stMetric"] { background: white; border: 1px solid var(--line); padding: 1rem 1.1rem; border-radius: .85rem; box-shadow: 0 2px 8px rgba(20,40,61,.035); height: 100%; }
+    [data-testid="stMetric"] { background: rgba(255,255,255,.88); border: 1px solid var(--line); padding: 1rem 1.1rem; border-radius: .85rem; box-shadow: 0 8px 28px rgba(20,40,34,.045); height: 100%; }
     [data-testid="stMetricLabel"] { color: var(--muted); }
-    div[data-testid="stForm"], div[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--line); border-radius: .9rem; background: #fff; }
+    div[data-testid="stForm"], div[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--line); border-radius: .9rem; background: rgba(255,255,255,.82); }
     div.stButton > button, div.stFormSubmitButton > button, div[data-testid="stDownloadButton"] button {
-      background: var(--accent); color: white; border: 0; border-radius: .58rem; min-height: 2.7rem; font-weight: 650;
+      background: var(--accent); color: white; border: 0; border-radius: .58rem; min-height: 2.7rem; font-weight: 650; transition: transform .16s ease, background .16s ease;
     }
     div.stButton > button:hover, div.stFormSubmitButton > button:hover, div[data-testid="stDownloadButton"] button:hover {
-      background: #066c77; color: white; border: 0;
+      background: #06614e; color: white; border: 0; transform: translateY(-1px);
     }
-    [data-testid="stProgress"] > div > div { background: #087f8c; }
+    [data-testid="stProgress"] > div > div { background: #087f67; }
     [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input { border-radius: .55rem; }
     .brand-mark { font-size: 1.2rem; font-weight: 760; letter-spacing: -.035em; color: #f5fbff; }
     .brand-mark span { color: #51c1c7; }
     .eyebrow { color: var(--accent); font-size: .74rem; text-transform: uppercase; font-weight: 750; letter-spacing: .12em; margin-bottom: .35rem; }
     .muted { color: var(--muted); }
     .section-kicker { color: #718397; font-size: .76rem; text-transform: uppercase; font-weight: 700; letter-spacing: .09em; }
+    .hero-panel { margin: .4rem 0 1.1rem; padding: 1.2rem 1.4rem; border: 1px solid #d8e7df; border-radius: 1rem; background: linear-gradient(115deg, rgba(232,246,237,.92), rgba(255,255,255,.9) 62%, rgba(242,247,226,.82)); }
+    .hero-panel p { margin: .2rem 0; color: #45605a; font-size: .94rem; }
+    .hero-label { color: #087f67; text-transform: uppercase; letter-spacing: .12em; font-size: .69rem; font-weight: 800; }
+    .brand-mark { font-size: 1.23rem; font-weight: 760; letter-spacing: -.035em; color: #f5fbff; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
    /* Main content text visibility */
 [data-testid="stAppViewContainer"] {
     color: #14283d !important;
@@ -353,9 +358,16 @@ with st.sidebar:
 
 page = st.session_state["active_page"]
 
-st.markdown('<div class="eyebrow">SecurePass Intelligence</div>', unsafe_allow_html=True)
+st.markdown('<div class="eyebrow">SECUREPASS / SECURITY WORKSPACE</div>', unsafe_allow_html=True)
 st.title(page)
 st.caption(PAGE_DESCRIPTIONS[page])
+
+if page == "Password Analyzer":
+    st.markdown(
+        '<div class="hero-panel"><div class="hero-label">A clearer view of your next move</div>'
+        '<p>Check length, common-password exposure and predictable patterns, then turn the findings into a stronger, unique credential.</p></div>',
+        unsafe_allow_html=True,
+    )
 
 if page == "Security Overview":
     st.subheader("Simple checks. Clear guidance.")
